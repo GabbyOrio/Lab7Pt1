@@ -1,7 +1,10 @@
 import java.util.Arrays;
 /**
- * This ArrayMethods class provides methods including counting elements,
- * finding sums, averages, maximum values, and copying+printing an array.
+ * The ArrayMethods class provides methods for working with an internal
+ * integer array. These include counting elements, calculating sums and 
+ * averages, finding maximum values and their indexes, locating
+ * first/last/all occurrences of a key, copying arrays, reversing arrays,
+ * and printing arrays.
  *
  * @author Gabby Orio gorio@student.sdccd.edu
  * @version 11/13/25
@@ -100,11 +103,87 @@ public class ArrayMethods
     }
     
     /**
+     * Returns the internal array myArray
+     *
+     * @return the myArray array
+     */
+    public int[] getArray() {
+        return myArray;
+    }
+    
+    /**
      * Creates and returns a copy of the array using Arrays.copyOf().
      *
      * @return a new array containing the same values as myArray
      */
     public int[] copyArray() {
         return Arrays.copyOf(myArray, myArray.length);
+    }
+    
+    /**
+     * Finds and returns the index of the last occurrence of key
+     *
+     * @param key the value to search for
+     * @return the index of the last occurrence of key, -1 if not found
+     */
+    public int findLast(int key) {
+        for (int i = count() - 1; i >= 0; i--) {
+            if (myArray[i] == key) {
+                return i;
+            }
+        }
+        return -1;
+    }
+    
+    /**
+     * Finds all occurrences of key and returns a new array containing the indexes.
+     *
+     * @param key the value to search for
+     * @return an int array containing the indexes of every occurrence,
+     *         or an empty array (length 0) if key is not found
+     */
+    public int[] findAll(int key) {
+        int count = 0;
+        for (int value : myArray) {
+            if (value == key) {
+                count++;
+            }
+        }
+        
+        // if there are no occurrences of key
+        if (count == 0) {
+            return new int[0];
+        }
+        
+        int[] result = new int[count];
+        int index = 0;
+        for (int i = 0; i < myArray.length; i++) {
+            if (myArray[i] == key) {
+                result[index] = i;
+                index++; // move to next slot
+            }
+        }
+        return result;
+    }
+    
+    /**
+     * Reverses the elements of an input array and returns the reversed array.
+     *
+     * @param inArray the array to reverse
+     * @return the same array, now reversed
+     */
+    public int[] reverseArray(int[] inArray)
+    {
+        int left = 0;
+        int right = count() - 1;
+        
+        while (left < right) {
+            int temp = inArray[left];
+            inArray[left] = inArray[right];
+            inArray[right] = temp;
+            left++;
+            right--;
+        }
+        return inArray;
     }
 }
